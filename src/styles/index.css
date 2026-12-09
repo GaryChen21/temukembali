@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  --color-ink: #101a24;
+  --color-ink-soft: #24374d;
+  --color-paper: #f3efe6;
+  --color-paper-deep: #e9e3d5;
+  --color-paper-light: #fbf8f0;
+  --color-line: #cdc6b6;
+  --color-accent: #f2c313;
+  --color-accent-deep: #d9ac00;
+  --color-danger: #9e2f28;
+  --color-success: #2f6b4f;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .container-page {
+    @apply mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .tag-cut {
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  }
+
+  .stamp {
+    @apply inline-flex items-center border px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em];
+  }
+
+  .label-mono {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink/70;
+  }
+
+  .hard-shadow {
+    box-shadow: 2px 2px 0 0 var(--color-ink);
+  }
+}
